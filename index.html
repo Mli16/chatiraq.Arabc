@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10162b">
+  <meta name="description" content="دردشة عراق — تجربة دردشة عربية تجريبية بواجهة عصرية.">
+  <title>دردشة عراق | أهلاً بيك</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a30;--panel2:#17223c;--line:rgba(255,255,255,.09);--text:#f4f6ff;--muted:#9ba8c4;--teal:#41d6bd;--teal2:#20b99f;--violet:#a68bfa;--danger:#ff7188;--shadow:0 24px 80px rgba(0,0,0,.35)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(65,214,189,.12),transparent 32%),radial-gradient(ellipse at 90% 80%,rgba(166,139,250,.13),transparent 34%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif} button,input{font:inherit} button{cursor:pointer} .hidden{display:none!important}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid rgba(255,255,255,.05);position:relative;z-index:2}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text)}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--teal),#54a7ef);color:#08151e;box-shadow:0 8px 24px rgba(65,214,189,.23)}.brand-mark svg{width:23px}.brand-name{font-weight:700;font-size:19px;letter-spacing:-.3px}.brand-name small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:-3px}.demo-badge{border:1px solid rgba(65,214,189,.23);color:#9eeadd;background:rgba(65,214,189,.08);border-radius:999px;padding:7px 12px;font-size:12px;display:flex;align-items:center;gap:7px}.demo-badge:before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%;box-shadow:0 0 12px var(--teal)}
+    .auth-layout{width:min(1120px,calc(100% - 36px));margin:46px auto 28px;display:grid;grid-template-columns:1fr .88fr;gap:clamp(28px,6vw,82px);align-items:center;min-height:calc(100vh - 180px)}.intro{padding:10px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a6f0e2;background:rgba(65,214,189,.08);border:1px solid rgba(65,214,189,.16);border-radius:999px;padding:8px 13px;font-size:13px}.eyebrow span{font-size:16px}.intro h1{font-size:clamp(38px,5.1vw,66px);line-height:1.28;letter-spacing:-1.6px;margin:22px 0 16px}.gradient-text{background:linear-gradient(90deg,#61e2cd,#a2a3ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.intro>p{font-size:16px;line-height:2;color:#aab5cd;max-width:510px;margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px}.feature{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:16px;padding:16px 13px;min-height:100px}.feature-icon{color:var(--teal);font-size:19px;margin-bottom:8px}.feature strong{display:block;font-size:13px}.feature small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.6}.ambient{position:relative;height:160px;margin-top:24px;overflow:hidden;border:1px solid rgba(255,255,255,.06);border-radius:18px;background:linear-gradient(115deg,rgba(65,214,189,.07),rgba(166,139,250,.08)),repeating-linear-gradient(135deg,transparent 0 23px,rgba(255,255,255,.018) 24px 25px)}.ambient:before,.ambient:after{content:'';position:absolute;border:1px solid rgba(65,214,189,.25);border-radius:50%;width:210px;height:210px;right:9%;top:-85px}.ambient:after{width:155px;height:155px;right:20%;top:-55px;border-color:rgba(166,139,250,.28)}.ambient-note{position:absolute;bottom:17px;right:18px;color:#bdc9df;font-size:12px}
+    .auth-card{position:relative;border:1px solid rgba(255,255,255,.09);background:linear-gradient(155deg,rgba(24,35,60,.96),rgba(15,23,42,.96));border-radius:25px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow);overflow:hidden}.auth-card:before{content:'';position:absolute;top:0;right:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.65}.card-heading h2{margin:0;font-size:24px}.card-heading p{margin:7px 0 22px;color:var(--muted);font-size:13px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:13px;background:#0d1426;border:1px solid var(--line);margin-bottom:23px}.tab{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:11px 8px;font-weight:600;font-size:13px;transition:.2s}.tab.active{background:linear-gradient(100deg,rgba(65,214,189,.18),rgba(166,139,250,.13));color:#eafffb;box-shadow:inset 0 0 0 1px rgba(65,214,189,.18)}
+    .field{margin-bottom:15px}.field label{display:block;color:#dce4f6;font-size:12px;font-weight:600;margin:0 0 8px}.input-wrap{position:relative}.input-wrap input{width:100%;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.1);outline:none;background:#0c1426;color:var(--text);padding:0 14px;transition:border .2s,box-shadow .2s}.input-wrap input::placeholder{color:#697792}.input-wrap input:focus{border-color:rgba(65,214,189,.65);box-shadow:0 0 0 3px rgba(65,214,189,.1)}.input-wrap.has-icon input{padding-left:48px}.toggle-password{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#9aa8c2;padding:8px;font-size:12px}.form-options{display:flex;justify-content:space-between;align-items:center;margin:3px 0 18px;font-size:12px}.remember{display:flex;align-items:center;gap:8px;color:#b1bdd4;cursor:pointer}.remember input{accent-color:var(--teal);width:15px;height:15px}.text-button{border:0;padding:0;background:transparent;color:#75dfd0;font-size:12px}.primary-btn{width:100%;min-height:49px;border:0;border-radius:12px;color:#08201e;font-weight:700;background:linear-gradient(100deg,#58dfc9,#7bbcff);box-shadow:0 10px 25px rgba(65,214,189,.16);transition:transform .18s,filter .18s}.primary-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.primary-btn:disabled{opacity:.65;cursor:wait;transform:none}.form-note{font-size:11px;color:#8492ac;line-height:1.8;text-align:center;margin:14px 2px 0}.divider{display:flex;align-items:center;gap:12px;color:#7886a0;font-size:11px;margin:17px 0}.divider:before,.divider:after{content:'';height:1px;flex:1;background:var(--line)}.demo-info{font-size:11px;color:#9ba8c4;text-align:center;line-height:1.8}.notice{display:none;padding:10px 12px;border-radius:10px;margin-bottom:15px;font-size:12px;line-height:1.7}.notice.show{display:block}.notice.error{background:rgba(255,113,136,.1);border:1px solid rgba(255,113,136,.24);color:#ffb5c2}.notice.success{background:rgba(65,214,189,.09);border:1px solid rgba(65,214,189,.2);color:#a7f2e5}.strength{height:3px;background:#27314a;border-radius:6px;margin-top:8px;overflow:hidden}.strength span{display:block;height:100%;width:0;transition:.2s;background:var(--danger)}.password-hint{color:#7886a0;font-size:10px;margin-top:5px}.footer{padding:16px 20px 24px;text-align:center;color:#697792;font-size:11px}.footer strong{color:#aab6ce;font-weight:500}
+    /* شاشة الدردشة التجريبية */
+    .chat-shell{width:min(1120px,calc(100% - 32px));height:min(720px,calc(100vh - 125px));min-height:540px;margin:26px auto;display:grid;grid-template-columns:290px 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#10182b;box-shadow:var(--shadow)}.chat-side{background:#121d33;border-left:1px solid var(--line);padding:22px 18px;display:flex;flex-direction:column}.side-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.side-top h2{font-size:17px;margin:0}.online-pill{font-size:10px;color:#8ce5d8;background:rgba(65,214,189,.09);padding:6px 9px;border-radius:999px}.profile{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.avatar{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#45d5bf,#7e9eff);color:#091a20;font-weight:700;font-size:17px;flex:none}.profile-info{min-width:0}.profile-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.profile-info small{color:var(--muted);font-size:11px}.rank{color:#91e8da!important}.side-label{color:#7886a0;font-size:11px;margin:26px 8px 10px}.room{display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;background:rgba(65,214,189,.08);border:1px solid rgba(65,214,189,.12)}.room-icon{width:34px;height:34px;border-radius:11px;background:rgba(65,214,189,.15);display:grid;place-items:center;color:var(--teal)}.room strong{font-size:12px;display:block}.room small{font-size:10px;color:#8f9db8}.side-spacer{flex:1}.logout-btn{height:42px;border-radius:11px;color:#ff9eae;background:rgba(255,113,136,.07);border:1px solid rgba(255,113,136,.16);font-size:12px}.chat-main{display:flex;flex-direction:column;min-width:0}.chat-head{height:74px;padding:0 23px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.chat-head h2{font-size:15px;margin:0}.chat-head small{color:var(--muted);font-size:11px}.chat-head .head-status{display:flex;gap:8px;align-items:center;color:#a8b5ce;font-size:11px}.dot{width:8px;height:8px;background:var(--teal);border-radius:50%}.messages{flex:1;overflow:auto;padding:23px;display:flex;flex-direction:column;gap:14px}.day-label{text-align:center;color:#76849e;font-size:10px;margin-bottom:3px}.message{max-width:min(76%,540px);display:flex;flex-direction:column;align-self:flex-start;gap:5px}.message.mine{align-self:flex-end}.bubble{background:#1b2944;border:1px solid rgba(255,255,255,.045);padding:11px 14px;border-radius:15px 4px 15px 15px;color:#e5eafa;line-height:1.7;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.mine .bubble{background:linear-gradient(130deg,rgba(46,156,149,.32),rgba(64,115,163,.25));border-color:rgba(65,214,189,.13);border-radius:4px 15px 15px 15px}.message-meta{display:flex;gap:8px;align-items:center;color:#74829c;font-size:9px;padding:0 4px}.mine .message-meta{justify-content:flex-end}.composer{padding:15px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px}.composer input{flex:1;min-width:0;height:47px;border:1px solid var(--line);border-radius:13px;background:#0c1426;color:var(--text);outline:none;padding:0 15px}.composer input:focus{border-color:rgba(65,214,189,.55)}.send-btn{width:48px;border:0;border-radius:13px;background:var(--teal);color:#08201e;font-size:18px;font-weight:700}.chat-footnote{font-size:10px;color:#73819b;text-align:center;padding:0 0 10px}
+    @media(max-width:850px){.auth-layout{grid-template-columns:1fr;width:min(520px,calc(100% - 32px));margin:26px auto 20px;min-height:0}.intro{display:none}.auth-card{padding:25px}.topbar{height:68px}.chat-shell{grid-template-columns:230px 1fr}.chat-side{padding:17px 13px}}
+    @media(max-width:600px){.topbar{padding:0 16px}.brand-name{font-size:16px}.demo-badge{font-size:10px;padding:6px 9px}.auth-layout{margin-top:20px}.auth-card{border-radius:20px;padding:22px 18px}.card-heading h2{font-size:22px}.field{margin-bottom:13px}.chat-shell{width:100%;height:calc(100dvh - 68px);min-height:0;margin:0;border-radius:0;border:0;display:flex;flex-direction:column}.chat-side{padding:11px 14px;border-left:0;border-bottom:1px solid var(--line)}.side-top{display:none}.profile{padding:8px 10px;border:0;background:transparent}.avatar{width:36px;height:36px;border-radius:12px}.side-label,.room,.side-spacer{display:none}.logout-btn{position:absolute;left:14px;top:81px;width:auto;padding:0 12px;height:35px}.chat-head{height:58px;padding:0 16px}.messages{padding:16px 13px}.message{max-width:88%}.composer{padding:10px 12px 12px}.chat-footnote{padding-bottom:7px}.footer{padding:13px 15px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="دردشة عراق - الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.8A2.8 2.8 0 0 1 6.8 3h10.4A2.8 2.8 0 0 1 20 5.8v7.4a2.8 2.8 0 0 1-2.8 2.8h-5.8L6 20v-4.1a2.8 2.8 0 0 1-2-2.7V5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">دردشة عراق<small>مكانك، سوالفك</small></span>
+    </a>
+    <span class="demo-badge">نسخة تجريبية</span>
+  </header>
+
+  <main id="authView" class="auth-layout">
+    <section class="intro" aria-label="مميزات دردشة عراق">
+      <span class="eyebrow"><span>✦</span> سوالفنا تجمعنا</span>
+      <h1>مكانك الآمن<br>لـ<span class="gradient-text">سوالف عراقية</span></h1>
+      <p>سجّل دخولك وخلي سوالفك تبدي. مساحة بسيطة وأنيقة للدردشة والتعارف، مصممة للعربي ومن القلب العراقي.</p>
+      <div class="features">
+        <div class="feature"><div class="feature-icon">◈</div><strong>واجهة عربية</strong><small>اتجاه RTL وتجربة واضحة</small></div>
+        <div class="feature"><div class="feature-icon">◎</div><strong>خصوصيتك أولاً</strong><small>حسابك التجريبي يبقى بجهازك</small></div>
+        <div class="feature"><div class="feature-icon">✧</div><strong>ابدأ بسهولة</strong><small>أنشئ حسابك بدقائق</small></div>
+      </div>
+      <div class="ambient" aria-hidden="true"><span class="ambient-note">هلا بيك بين أهلك ✨</span></div>
+    </section>
+
+    <section class="auth-card" aria-label="تسجيل الدخول وإنشاء الحساب">
+      <div class="card-heading"><h2 id="cardTitle">نورت دردشة عراق</h2><p id="cardSubtitle">سجّل دخولك حتى تكمل سوالفك</p></div>
+      <div class="tabs" role="tablist" aria-label="نوع الحساب">
+        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">تسجيل الدخول</button>
+        <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">إنشاء حساب جديد</button>
+      </div>
+      <div id="notice" class="notice" role="alert" aria-live="polite"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="loginIdentity">اسم المستخدم أو البريد الإلكتروني</label><div class="input-wrap"><input id="loginIdentity" name="identity" autocomplete="username" placeholder="مثال: ali أو ali@email.com" required></div></div>
+        <div class="field"><label for="loginPassword">كلمة المرور</label><div class="input-wrap has-icon"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required><button class="toggle-password" type="button" data-target="loginPassword" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
+        <div class="form-options"><label class="remember"><input id="rememberMe" type="checkbox"> تذكرني على هذا الجهاز</label><button class="text-button" type="button" id="forgotBtn">نسيت كلمة المرور؟</button></div>
+        <button class="primary-btn" type="submit">دخول إلى الدردشة <span aria-hidden="true">←</span></button>
+        <p class="form-note">بالمتابعة، أنت تستخدم نسخة تجريبية محلية وليست خدمة حسابات حقيقية.</p>
+      </form>
+      <form id="registerForm" class="hidden" novalidate>
+        <div class="field"><label for="regName">الاسم المستعار / اسم المستخدم</label><div class="input-wrap"><input id="regName" name="name" autocomplete="nickname" maxlength="30" placeholder="شلون ينادوك؟" required></div></div>
+        <div class="field"><label for="regEmail">البريد الإلكتروني</label><div class="input-wrap"><input id="regEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div></div>
+        <div class="field"><label for="regPassword">كلمة المرور</label><div class="input-wrap has-icon"><input id="regPassword" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل" required><button class="toggle-password" type="button" data-target="regPassword" aria-label="إظهار كلمة المرور">إظهار</button></div><div class="strength"><span id="strengthBar"></span></div><div class="password-hint">استخدم 8 أحرف على الأقل، ويفضل أرقاماً ورموزاً.</div></div>
+        <div class="field"><label for="regConfirm">تأكيد كلمة المرور</label><div class="input-wrap has-icon"><input id="regConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" required><button class="toggle-password" type="button" data-target="regConfirm" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
+        <button class="primary-btn" type="submit">إنشاء حساب والبدء <span aria-hidden="true">←</span></button>
+        <p class="form-note">حساب تجريبي يُحفظ في تخزين هذا المتصفح فقط. لا تستخدم كلمة مرور حقيقية.</p>
+      </form>
+    </section>
+  </main>
+
+  <main id="chatView" class="chat-shell hidden" aria-label="واجهة الدردشة التجريبية">
+    <aside class="chat-side">
+      <div class="side-top"><h2>دردشاتك</h2><span class="online-pill">● متصل الآن</span></div>
+      <div class="profile"><div class="avatar" id="avatarInitial">ع</div><div class="profile-info"><strong id="profileName">عضو</strong><small><span class="rank">◆ عضو</span></small></div></div>
+      <p class="side-label">الغرف</p>
+      <div class="room"><div class="room-icon">#</div><div><strong>السوالف العامة</strong><small>غرفة تجريبية · أنت هنا</small></div></div>
+      <div class="side-spacer"></div>
+      <button id="logoutBtn" class="logout-btn" type="button">↪ تسجيل الخروج</button>
+    </aside>
+    <section class="chat-main">
+      <header class="chat-head"><div><h2># السوالف العامة</h2><small>أهلاً بيك بمكانك</small></div><div class="head-status"><span class="dot"></span> الغرفة شغالة</div></header>
+      <div class="messages" id="messages" aria-live="polite"><div class="day-label">بداية سوالف جديدة ✨</div></div>
+      <form class="composer" id="messageForm"><input id="messageInput" maxlength="500" autocomplete="off" placeholder="اكتب رسالتك..." aria-label="نص الرسالة"><button class="send-btn" type="submit" aria-label="إرسال الرسالة">➤</button></form>
+      <div class="chat-footnote">دردشة تجريبية — الرسائل محفوظة محلياً على هذا المتصفح فقط.</div>
+    </section>
+  </main>
+  <footer class="footer"><strong>دردشة عراق</strong> · واجهة تجريبية، لا تستخدم بيانات اعتماد حقيقية.</footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const ACCOUNTS_KEY = 'chatiraq_demo_accounts_v1';
+      const SESSION_KEY = 'chatiraq_demo_session_v1';
+      const $ = (id) => document.getElementById(id);
+      const authView = $('authView'), chatView = $('chatView'), notice = $('notice');
+      let currentUser = null;
+
+      function showNotice(message, type='error') {
+        notice.textContent = message;
+        notice.className = `notice show ${type}`;
+      }
+      function clearNotice(){ notice.textContent=''; notice.className='notice'; }
+      function readAccounts(){
+        try { const data=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]'); return Array.isArray(data)?data:[]; }
+        catch { return []; }
+      }
+      function saveAccounts(accounts){ localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
+      function normalize(value){ return value.trim().toLocaleLowerCase('en-US'); }
+      function bytesToHex(bytes){ return Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,'0')).join(''); }
+      function randomSalt(){
+        if(!window.crypto?.getRandomValues) throw new Error('المتصفح لا يدعم التشفير الآمن. افتح الموقع عبر HTTPS أو localhost.');
+        const bytes=new Uint8Array(16); window.crypto.getRandomValues(bytes); return bytesToHex(bytes);
+      }
+      async function hashPassword(password, salt){
+        if(!window.crypto?.subtle) throw new Error('التشفير غير متاح في هذا السياق. افتح الموقع عبر HTTPS أو localhost.');
+        const input=new TextEncoder().encode(`${salt}:${password}`);
+        return bytesToHex(await window.crypto.subtle.digest('SHA-256', input));
+      }
+      function setSession(account, remember){
+        const session={email:account.email, createdAt:Date.now()};
+        try {
+          if(remember){ localStorage.setItem(SESSION_KEY,JSON.stringify(session)); sessionStorage.removeItem(SESSION_KEY); }
+          else { sessionStorage.setItem(SESSION_KEY,JSON.stringify(session)); localStorage.removeItem(SESSION_KEY); }
+        } catch { showNotice('تعذر حفظ الجلسة. تحقق من إعدادات التخزين في المتصفح.'); }
+      }
+      function getSession(){
+        for(const store of [sessionStorage,localStorage]){
+          try { const value=JSON.parse(store.getItem(SESSION_KEY)||'null'); if(value?.email)return value; } catch {}
+        }
+        return null;
+      }
+      function switchTab(tab){
+        clearNotice();
+        const registering=tab==='register';
+        $('loginForm').classList.toggle('hidden',registering);
+        $('registerForm').classList.toggle('hidden',!registering);
+        $('loginTab').classList.toggle('active',!registering); $('registerTab').classList.toggle('active',registering);
+        $('loginTab').setAttribute('aria-selected',String(!registering)); $('registerTab').setAttribute('aria-selected',String(registering));
+        $('cardTitle').textContent=registering?'خلّينا نتعرف عليك':'نورت دردشة عراق';
+        $('cardSubtitle').textContent=registering?'أنشئ حسابك التجريبي وابدأ السوالف':'سجّل دخولك حتى تكمل سوالفك';
+      }
+      function renderMessage(msg, mine){
+        const row=document.createElement('article'); row.className=`message${mine?' mine':''}`;
+        const bubble=document.createElement('div'); bubble.className='bubble'; bubble.textContent=msg.text;
+        const meta=document.createElement('div'); meta.className='message-meta';
+        const author=document.createElement('span'); author.textContent=mine?currentUser.name:'مساعد دردشة عراق';
+        const time=document.createElement('time'); time.textContent=new Date(msg.at).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+        meta.append(author,time); row.append(bubble,meta); $('messages').appendChild(row);
+      }
+      function chatKey(){ return `chatiraq_demo_messages_${normalize(currentUser.email)}`; }
+      function loadMessages(){
+        const box=$('messages'); box.querySelectorAll('.message').forEach(el=>el.remove());
+        let messages=[]; try{messages=JSON.parse(localStorage.getItem(chatKey())||'[]');if(!Array.isArray(messages))messages=[];}catch{}
+        if(!messages.length){
+          const welcome={text:`هلا بيك ${currentUser.name}! 👋 هاي غرفة تجريبية، اكتب رسالة وجرب الدردشة.`,at:Date.now(),mine:false};
+          messages=[welcome]; try{localStorage.setItem(chatKey(),JSON.stringify(messages));}catch{}
+        }
+        messages.slice(-100).forEach(item=>renderMessage(item,!!item.mine));
+        box.scrollTop=box.scrollHeight;
+      }
+      function showChat(account){
+        currentUser=account; authView.classList.add('hidden'); chatView.classList.remove('hidden');
+        $('profileName').textContent=account.name; $('avatarInitial').textContent=[...account.name][0]||'ع';
+        loadMessages(); $('messageInput').focus();
+      }
+      function showAuth(){currentUser=null;chatView.classList.add('hidden');authView.classList.remove('hidden');}
+      function findAccountByIdentity(identity){
+        const term=normalize(identity);
+        return readAccounts().find(a=>normalize(a.email)===term||normalize(a.username)===term);
+      }
+
+      $('loginTab').addEventListener('click',()=>switchTab('login'));
+      $('registerTab').addEventListener('click',()=>switchTab('register'));
+      document.querySelectorAll('.toggle-password').forEach(button=>button.addEventListener('click',()=>{
+        const input=$(button.dataset.target); const visible=input.type==='password'; input.type=visible?'text':'password'; button.textContent=visible?'إخفاء':'إظهار'; button.setAttribute('aria-label',visible?'إخفاء كلمة المرور':'إظهار كلمة المرور');
+      }));
+      $('regPassword').addEventListener('input',()=>{
+        const value=$('regPassword').value; let score=0;
+        if(value.length>=8)score++; if(/[A-Z\u0600-\u06FF]/.test(value))score++; if(/[0-9]/.test(value))score++; if(/[^\p{L}\p{N}]/u.test(value))score++;
+        const bar=$('strengthBar'); bar.style.width=`${score*25}%`; bar.style.background=score<2?'#ff7188':score<4?'#f5c46b':'#41d6bd';
+      });
+      $('forgotBtn').addEventListener('click',()=>showNotice('هذه نسخة تجريبية محلية ولا ترسل رسائل بريد. أنشئ حساباً جديداً للتجربة أو استخدم بيانات حسابك على هذا الجهاز.','success'));
+
+      $('registerForm').addEventListener('submit',async(event)=>{
+        event.preventDefault(); clearNotice();
+        const name=$('regName').value.trim(), email=$('regEmail').value.trim(), password=$('regPassword').value, confirm=$('regConfirm').value;
+        if(!name||!email||!password||!confirm){showNotice('رجاءً املأ جميع الحقول قبل إنشاء الحساب.');return;}
+        if(name.length<2){showNotice('الاسم المستعار يجب أن يحتوي على حرفين على الأقل.');return;}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showNotice('تأكد من كتابة بريد إلكتروني صحيح.');return;}
+        if(password.length<8){showNotice('كلمة المرور قصيرة؛ استخدم 8 أحرف على الأقل.');return;}
+        if(password!==confirm){showNotice('كلمتا المرور غير متطابقتين، تأكد منهما وحاول مرة ثانية.');return;}
+        const accounts=readAccounts();
+        if(accounts.some(a=>normalize(a.email)===normalize(email))){showNotice('هذا البريد مسجل على هذا المتصفح. سجّل دخولك بدلاً من ذلك.');return;}
+        const button=$('registerForm').querySelector('.primary-btn'); button.disabled=true; button.textContent='لحظة، ننشئ حسابك...';
+        try{
+          const salt=randomSalt(); const passwordHash=await hashPassword(password,salt);
+          const account={name,username:name,email,salt,passwordHash,rank:'عضو',createdAt:Date.now()};
+          accounts.push(account); saveAccounts(accounts); setSession(account,true); showChat(account);
+        }catch(error){showNotice(error.message||'تعذر إنشاء الحساب. حاول مرة أخرى.');}
+        finally{button.disabled=false;button.innerHTML='إنشاء حساب والبدء <span aria-hidden="true">←</span>';}
+      });
+      $('loginForm').addEventListener('submit',async(event)=>{
+        event.preventDefault(); clearNotice();
+        const identity=$('loginIdentity').value.trim(), password=$('loginPassword').value;
+        if(!identity||!password){showNotice('اكتب اسم المستخدم أو البريد الإلكتروني وكلمة المرور.');return;}
+        const account=findAccountByIdentity(identity);
+        if(!account){showNotice('ما لقينا حساب بهذا الاسم أو البريد على هذا المتصفح. أنشئ حساباً جديداً أولاً.');return;}
+        const button=$('loginForm').querySelector('.primary-btn'); button.disabled=true; button.textContent='جارٍ تسجيل الدخول...';
+        try{
+          const supplied=await hashPassword(password,account.salt);
+          if(supplied!==account.passwordHash){showNotice('كلمة المرور غير صحيحة. حاول مرة ثانية.');return;}
+          setSession(account,$('rememberMe').checked); showChat(account);
+        }catch(error){showNotice(error.message||'تعذر تسجيل الدخول.');}
+        finally{button.disabled=false;button.innerHTML='دخول إلى الدردشة <span aria-hidden="true">←</span>';}
+      });
+      $('messageForm').addEventListener('submit',(event)=>{
+        event.preventDefault(); if(!currentUser)return;
+        const input=$('messageInput'), text=input.value.trim(); if(!text)return;
+        let messages=[]; try{messages=JSON.parse(localStorage.getItem(chatKey())||'[]');if(!Array.isArray(messages))messages=[];}catch{}
+        const item={text,at:Date.now(),mine:true}; messages.push(item); messages=messages.slice(-100);
+        try{localStorage.setItem(chatKey(),JSON.stringify(messages));}catch{showNotice('مساحة التخزين ممتلئة؛ لم تُحفظ الرسالة.');}
+        renderMessage(item,true); input.value=''; $('messages').scrollTop=$('messages').scrollHeight;
+      });
+      $('logoutBtn').addEventListener('click',()=>{
+        localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); showAuth(); switchTab('login'); $('loginPassword').value='';
+      });
+
+      // استعادة الجلسة التجريبية إن اختار المستخدم تذكره.
+      try{
+        const session=getSession();
+        if(session){const account=readAccounts().find(a=>normalize(a.email)===normalize(session.email));if(account)showChat(account);else{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY);}}
+      }catch{}
+    })();
+  </script>
+</body>
+</html>
