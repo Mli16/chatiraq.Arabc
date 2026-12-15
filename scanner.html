@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الفحص السلمي</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09111f;--panel:#111d31;--line:#26354d;--text:#edf3ff;--muted:#9dabC3;--accent:#4ed0b7}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#17304a,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+    main{width:min(980px,calc(100% - 28px));margin:32px auto}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+    h1{font-size:24px;margin:0}.badge{border:1px solid #315c58;color:#9ee8dc;padding:7px 11px;border-radius:999px;font-size:12px}
+    .grid{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:18px}.card{background:rgba(17,29,49,.95);border:1px solid var(--line);border-radius:18px;padding:18px}
+    label{display:block;font-size:13px;margin:10px 0 7px}.input,button{font:inherit}input[type=url]{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;background:#091426;color:var(--text);padding:0 12px;outline:none}
+    input:focus{border-color:var(--accent)}.consent{display:flex;align-items:flex-start;gap:8px;margin:14px 0;color:var(--muted);font-size:12px;line-height:1.7}.consent input{margin-top:3px}
+    .scan{width:100%;height:48px;border:0;border-radius:11px;background:linear-gradient(90deg,#4ed0b7,#79a7e7);color:#09111f;font-weight:bold}.scan:disabled{opacity:.55}
+    .notice{display:none;margin-top:12px;border-radius:10px;padding:10px;font-size:12px}.notice.show{display:block}.error{background:#482232;color:#ffc1ca}.ok{background:#193b36;color:#b3eee2}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#0b1527;border:1px solid var(--line);border-radius:12px;padding:11px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;margin-top:5px}
+    .check{display:grid;grid-template-columns:minmax(120px,220px) 70px 1fr;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:12px}.check:first-child{border-top:0}.present{color:#77dfc8}.missing{color:#ff9daa}.recommend{color:var(--muted);line-height:1.6}.report pre{white-space:pre-wrap;word-break:break-word;color:#bec9db;font-size:12px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.check{grid-template-columns:1fr 70px}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>لوحة الفحص السلمي</h1><span class="badge">بدون استغلال · بدون إخفاء IP</span></div>
+  <div class="grid">
+    <section class="card">
+      <label for="url">رابط الموقع المصرح بفحصه</label>
+      <input class="input" id="url" type="url" placeholder="https://example.com" autocomplete="url">
+      <label class="consent"><input id="authorized" type="checkbox"><span>أقر بأنني أملك هذا الموقع أو عندي إذن مكتوب صريح لفحصه، وأفهم أن الفحص سلبي ولا يتضمن استغلالًا أو تجاوزًا للحماية.</span></label>
+      <button class="scan" id="scan">بدء الفحص السلبي</button>
+      <div class="notice error" id="error"></div>
+      <div class="notice ok" id="saved">تم حفظ نتيجة الفحص في سجل التدقيق المحلي.</div>
+    </section>
+    <section class="card report" id="report">
+      <h2 style="font-size:16px;margin-top:0">التقرير</h2>
+      <p style="color:var(--muted);font-size:12px">أدخل موقعًا HTTPS أو HTTP عامًا مصرحًا به لبدء فحص رؤوس الأمان والتقنيات والشهادة/البروتوكول.</p>
+    </section>
+  </div>
+</main>
+<script>
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[c]);
+async function scan(){
+  const url=document.getElementById('url').value.trim();
+  const authorized=document.getElementById('authorized').checked;
+  const error=document.getElementById('error');
+  const saved=document.getElementById('saved');
+  const button=document.getElementById('scan');
+  error.className='notice error'; saved.className='notice ok';
+  if(!url||!authorized){error.textContent='أدخل الرابط وأكد وجود إذن الفحص.';error.className='notice error show';return;}
+  button.disabled=true; button.textContent='جاري الفحص...';
+  try{
+    const response=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,authorized:true})});
+    const data=await response.json();
+    if(!response.ok||!data.ok) throw new Error(data.error||'تعذر الفحص');
+    render(data.report); saved.className='notice ok show';
+  }catch(e){error.textContent=escapeHtml(e.message);error.className='notice error show';}
+  finally{button.disabled=false;button.textContent='بدء الفحص السلبي';}
+}
+function render(r){
+  const present=r.headers.filter(h=>h.present).length;
+  document.getElementById('report').innerHTML=`
+    <h2 style="font-size:16px;margin-top:0">نتيجة الفحص</h2>
+    <div class="summary">
+      <div class="stat"><small>حالة HTTP</small><strong>${escapeHtml(r.http_status)}</strong></div>
+      <div class="stat"><small>TLS</small><strong>${r.tls?'نشط':'غير نشط'}</strong></div>
+      <div class="stat"><small>رؤوس موجودة</small><strong>${present}/${r.headers.length}</strong></div>
+    </div>
+    <div><strong>العنوان:</strong> ${escapeHtml(r.title||'غير متوفر')}</div>
+    <div style="color:var(--muted);font-size:12px;margin:8px 0 12px;overflow-wrap:anywhere">${escapeHtml(r.final_url)}</div>
+    ${r.headers.map(h=>`<div class="check"><strong>${escapeHtml(h.name)}</strong><span class="${h.present?'present':'missing'}">${h.present?'موجود':'مفقود'}</span><span class="recommend">${h.present?escapeHtml(h.value||'موجود'):escapeHtml(h.recommendation)}</span></div>`).join('')}
+    <div style="margin-top:12px;font-size:12px"><strong>تقنيات مكتشفة:</strong> ${r.technologies.length?escapeHtml(r.technologies.join('، ')):'لم يتم كشف تقنيات واضحة'}</div>
+  `;
+}
+document.getElementById('scan').addEventListener('click',scan);
+document.getElementById('url').addEventListener('keydown',e=>{if(e.key==='Enter')scan();});
+</script>
+</body>
+</html>
